@@ -86,6 +86,6 @@ test('compose never mounts the Docker socket and passes no log-reader settings',
 
 test('LAB_ALLOWED_HOSTS defaults to the lab-proxy names (so the Host check does not answer 421 behind the proxy), every one a valid host name', () => {
   const def = /LAB_ALLOWED_HOSTS: \$\{LAB_ALLOWED_HOSTS:-([^}]*)\}/.exec(here('docker-compose.yml'))[1].split(',').filter(Boolean);
-  assert.ok(def.includes('local.ping-devops.com') && def.includes('personal-agents-lab.local.ping-devops.com'), `default is: ${def.join(',') || '(empty)'}`);
-  assert.equal(allowedExtraHosts({ LAB_ALLOWED_HOSTS: def.join(',') }).size, 2);
+  assert.ok(def.includes('local.ping-devops.com') && def.includes('personal-agents-lab.local.ping-devops.com') && def.includes('personal-agents.local.ping-devops.com'), `default is: ${def.join(',') || '(empty)'}`);
+  assert.equal(allowedExtraHosts({ LAB_ALLOWED_HOSTS: def.join(',') }).size, 3);
 });
