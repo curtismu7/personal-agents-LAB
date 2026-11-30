@@ -1,0 +1,8 @@
+{
+  "id": "S05",
+  "scenario": "blocks-on-each-surface",
+  "title": "Each enforcement surface blocks what it can, and says what it cannot",
+  "goal": "{{castOwner}} wants one policy to work on Windows, macOS, browsers and the cluster.",
+  "obstacle": "The surfaces differ: Windows can stop a process from starting, macOS acts on network traffic, a browser needs its plugin, and the cluster acts only in named namespaces.",
+  "control": "A deny rule blocks through the surface that can act. What it cannot reach is shown as \"Not enforceable\" with the reason, never a silent allow."
+}

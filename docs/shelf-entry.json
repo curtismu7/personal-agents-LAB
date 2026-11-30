@@ -1,0 +1,27 @@
+{
+  "demos": [
+    {
+      "id": "personal-agents-lab",
+      "name": "Personal Agents LAB",
+      "kind": "Demo",
+      "description": "Personal Agents: find the AI tools on endpoints with six sensors and artifact scanning, then switch policy on safely: audit first, opt-in, scoped enforcement per surface, zero-touch onboarding. Invented fleet, ten scenarios. Mock only; every product claim is UNVERIFIED.",
+      "url": "http://localhost:7850",
+      "healthPath": "/api/health",
+      "composeFile": "personal-agents-LAB/docker-compose.yml",
+      "composeOverlays": [],
+      "pingProducts": [],
+      "notes": "Host-run: ./scripts/run.sh (port 7850, PROVISIONAL: claimed provisionally, not registered on the board). Mock needs no tenant and no credentials; Real needs the owner's Endpoint Controller, so the Real button is locked and the server answers 409. Docker: HOST_PORT=7850 docker compose up --build -d (published on 127.0.0.1 only). catalogId D000 is a placeholder: the owner assigns the real catalog id and the port before the registry entry is made. Repo: curtismu7/personal-agents-LAB (not created yet).",
+      "repo": "https://github.com/curtismu7/personal-agents-LAB",
+      "catalogId": "D000",
+      "alsoCatalogIds": [],
+      "tags": [
+        "ai-agent-security",
+        "agent-controls",
+        "audit-observability",
+        "simulated"
+      ],
+      "where": "installed",
+      "addedAt": "2026-11-30"
+    }
+  ]
+}

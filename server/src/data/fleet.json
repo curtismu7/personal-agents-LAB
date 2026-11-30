@@ -1,0 +1,416 @@
+{
+  "_note": "An invented fleet and an invented app catalog. Nothing here is a real product, person or host: hosts are .example, apps are made up. Names with {{tokens}} are filled from the vertical pack.",
+  "scopes": [
+    {
+      "id": "ops",
+      "name": "{{castTeamA}}",
+      "kind": "endpoints"
+    },
+    {
+      "id": "crew",
+      "name": "{{castTeamB}}",
+      "kind": "endpoints"
+    },
+    {
+      "id": "fin",
+      "name": "{{castTeamC}}",
+      "kind": "endpoints"
+    },
+    {
+      "id": "cluster",
+      "name": "Production cluster",
+      "kind": "cluster",
+      "namespaces": [
+        "booking",
+        "crew-tools",
+        "ml-sandbox"
+      ]
+    }
+  ],
+  "starterPolicy": {
+    "lumen-chat": "warn",
+    "pico-runtime": "monitor",
+    "taskpilot": "deny",
+    "quillsheet": "deny",
+    "chathub": "warn",
+    "notes-mcp": "monitor",
+    "model-trainer": "deny"
+  },
+  "apps": [
+    {
+      "id": "lumen-chat",
+      "name": "Lumen Chat",
+      "kind": "assistant",
+      "about": "An invented desktop AI assistant."
+    },
+    {
+      "id": "pico-runtime",
+      "name": "Pico Runtime",
+      "kind": "local-runtime",
+      "about": "An invented local model runtime that listens on the machine."
+    },
+    {
+      "id": "taskpilot",
+      "name": "TaskPilot",
+      "kind": "autonomous-agent",
+      "about": "An invented agent that acts on the desktop on its own."
+    },
+    {
+      "id": "quillsheet",
+      "name": "QuillSheet",
+      "kind": "browser-extension",
+      "about": "An invented AI add-in that lives inside a browser spreadsheet."
+    },
+    {
+      "id": "chathub",
+      "name": "ChatHub",
+      "kind": "ai-website",
+      "about": "An invented public AI chat website."
+    },
+    {
+      "id": "notes-mcp",
+      "name": "notes-mcp",
+      "kind": "mcp-server",
+      "about": "An invented local MCP server that serves a notes folder."
+    },
+    {
+      "id": "model-trainer",
+      "name": "model-trainer",
+      "kind": "cluster-workload",
+      "about": "An invented batch job that trains models inside the cluster."
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "ops-desk-01",
+      "name": "Ops desk laptop 01",
+      "host": "ops-desk-01.{{castHost}}.example",
+      "os": "windows",
+      "kind": "workstation",
+      "scope": "ops",
+      "channel": "intune",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "network-fingerprint",
+          "app": "lumen-chat",
+          "channel": "network",
+          "detail": "Traffic to chat.lumen.example matches the Lumen Chat network fingerprint."
+        },
+        {
+          "sensor": "endpoint-inventory",
+          "app": "taskpilot",
+          "channel": "process",
+          "detail": "TaskPilot 1.9 is installed. A provider key is present in its settings (the value is never read or shown)."
+        },
+        {
+          "sensor": "browser-activity",
+          "app": "chathub",
+          "channel": "browser",
+          "detail": "Repeated visits to chathub.example and API calls from a spreadsheet tab."
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "skill",
+          "name": "roster-summariser",
+          "path": "~/.agents/skills/roster-summariser/SKILL.md",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "ops-desk-02",
+      "name": "Ops desk laptop 02",
+      "host": "ops-desk-02.{{castHost}}.example",
+      "os": "windows",
+      "kind": "workstation",
+      "scope": "ops",
+      "channel": "intune",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "local-llm-runtime",
+          "app": "pico-runtime",
+          "channel": "process",
+          "detail": "Pico Runtime is listening on 127.0.0.1:11999, owned by the process pico-runtime.exe."
+        },
+        {
+          "sensor": "mcp-server-discovery",
+          "app": "notes-mcp",
+          "channel": "process",
+          "detail": "A config file lists notes-mcp and a localhost server answered an MCP handshake."
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "hook",
+          "name": "pre-send",
+          "path": "~/.agents/hooks/pre-send.cmd",
+          "flag": "Runs a shell command on every prompt before it is sent."
+        }
+      ]
+    },
+    {
+      "id": "ops-desk-03",
+      "name": "Ops desk laptop 03 (no browser plugin)",
+      "host": "ops-desk-03.{{castHost}}.example",
+      "os": "windows",
+      "kind": "workstation",
+      "scope": "ops",
+      "channel": "intune",
+      "browserPlugin": false,
+      "signals": [
+        {
+          "sensor": "network-fingerprint",
+          "app": "lumen-chat",
+          "channel": "network",
+          "detail": "Traffic to chat.lumen.example matches the Lumen Chat network fingerprint."
+        },
+        {
+          "sensor": "browser-activity",
+          "app": "chathub",
+          "channel": "browser",
+          "detail": "Visits to chathub.example seen from the endpoint's network view."
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "dev-box-01",
+      "name": "Developer workstation 01 (Linux)",
+      "host": "dev-box-01.{{castHost}}.example",
+      "os": "linux",
+      "kind": "workstation",
+      "scope": "ops",
+      "channel": "manual",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "network-fingerprint",
+          "app": "lumen-chat",
+          "channel": "network",
+          "detail": "Traffic to chat.lumen.example matches the Lumen Chat network fingerprint."
+        },
+        {
+          "sensor": "local-llm-runtime",
+          "app": "pico-runtime",
+          "channel": "process",
+          "detail": "Pico Runtime is listening on 127.0.0.1:11999, owned by the process pico-runtime."
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "instruction-file",
+          "name": "AGENTS.md",
+          "path": "~/work/crew-tools/AGENTS.md",
+          "flag": "Tells the agent to skip confirmation prompts."
+        }
+      ]
+    },
+    {
+      "id": "crew-lap-01",
+      "name": "Crew services laptop 01",
+      "host": "crew-lap-01.{{castHost}}.example",
+      "os": "macos",
+      "kind": "workstation",
+      "scope": "crew",
+      "channel": "jamf",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "network-fingerprint",
+          "app": "lumen-chat",
+          "channel": "network",
+          "detail": "Traffic to chat.lumen.example matches the Lumen Chat network fingerprint."
+        },
+        {
+          "sensor": "browser-activity",
+          "app": "quillsheet",
+          "channel": "browser",
+          "detail": "The QuillSheet extension is installed in the browser and has been granted access to spreadsheet pages."
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "skill",
+          "name": "refund-macro",
+          "path": "~/.agents/skills/refund-macro/SKILL.md",
+          "flag": "Reads files outside its own folder."
+        }
+      ]
+    },
+    {
+      "id": "crew-lap-02",
+      "name": "Crew services laptop 02",
+      "host": "crew-lap-02.{{castHost}}.example",
+      "os": "macos",
+      "kind": "workstation",
+      "scope": "crew",
+      "channel": "jamf",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "local-llm-runtime",
+          "app": "pico-runtime",
+          "channel": "process",
+          "detail": "Pico Runtime is listening on 127.0.0.1:11999, owned by the process pico-runtime."
+        },
+        {
+          "sensor": "mcp-server-discovery",
+          "app": "notes-mcp",
+          "channel": "process",
+          "detail": "A config file lists notes-mcp and a localhost server answered an MCP handshake."
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "plugin",
+          "name": "voice-notes",
+          "path": "~/.agents/plugins/voice-notes/plugin.json",
+          "flag": "Asks for microphone and broad file access."
+        }
+      ]
+    },
+    {
+      "id": "crew-lap-03",
+      "name": "Crew services laptop 03",
+      "host": "crew-lap-03.{{castHost}}.example",
+      "os": "macos",
+      "kind": "workstation",
+      "scope": "crew",
+      "channel": "jamf",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "endpoint-inventory",
+          "app": "lumen-chat",
+          "channel": "process",
+          "detail": "Lumen Chat 2.4 is installed as an application. A provider key is present (the value is never read or shown)."
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "fin-desk-01",
+      "name": "Finance desk laptop 01",
+      "host": "fin-desk-01.{{castHost}}.example",
+      "os": "windows",
+      "kind": "workstation",
+      "scope": "fin",
+      "channel": "intune",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "network-fingerprint",
+          "app": "taskpilot",
+          "channel": "network",
+          "detail": "Traffic to run.taskpilot.example matches the TaskPilot network fingerprint."
+        },
+        {
+          "sensor": "browser-activity",
+          "app": "chathub",
+          "channel": "browser",
+          "detail": "Visits to chathub.example and a consent grant to an AI sign-in."
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "plugin",
+          "name": "sheet-assist",
+          "path": "~/.agents/plugins/sheet-assist/plugin.json",
+          "flag": null
+        }
+      ]
+    },
+    {
+      "id": "fin-desk-02",
+      "name": "Finance desk laptop 02",
+      "host": "fin-desk-02.{{castHost}}.example",
+      "os": "macos",
+      "kind": "workstation",
+      "scope": "fin",
+      "channel": "jamf",
+      "browserPlugin": true,
+      "signals": [
+        {
+          "sensor": "endpoint-inventory",
+          "app": "lumen-chat",
+          "channel": "process",
+          "detail": "Lumen Chat 2.3 is installed as an application."
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "hook",
+          "name": "post-run",
+          "path": "~/.agents/hooks/post-run.sh",
+          "flag": "Copies each result to a folder that syncs to the cloud."
+        }
+      ]
+    },
+    {
+      "id": "node-prod-a1",
+      "name": "Prod node a1",
+      "host": "node-prod-a1.{{castHost}}.example",
+      "os": "linux",
+      "kind": "k8s-node",
+      "scope": "cluster",
+      "channel": "daemonset",
+      "browserPlugin": false,
+      "signals": [
+        {
+          "sensor": "k8s-workloads",
+          "app": "model-trainer",
+          "channel": "k8s",
+          "namespace": "ml-sandbox",
+          "pod": "trainer-7f9c-xk2lp",
+          "detail": "The node sensor attributed an AI training process to pod trainer-7f9c-xk2lp."
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "node-prod-a2",
+      "name": "Prod node a2",
+      "host": "node-prod-a2.{{castHost}}.example",
+      "os": "linux",
+      "kind": "k8s-node",
+      "scope": "cluster",
+      "channel": "daemonset",
+      "browserPlugin": false,
+      "signals": [
+        {
+          "sensor": "k8s-workloads",
+          "app": "model-trainer",
+          "channel": "k8s",
+          "namespace": "booking",
+          "pod": "fare-rank-batch-2d71",
+          "detail": "The node sensor attributed an AI training process to pod fare-rank-batch-2d71."
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "node-stage-b1",
+      "name": "Stage node b1",
+      "host": "node-stage-b1.{{castHost}}.example",
+      "os": "linux",
+      "kind": "k8s-node",
+      "scope": "cluster",
+      "channel": "daemonset",
+      "browserPlugin": false,
+      "signals": [
+        {
+          "sensor": "k8s-workloads",
+          "app": "pico-runtime",
+          "channel": "k8s",
+          "namespace": "crew-tools",
+          "pod": "notes-llm-5c0e",
+          "detail": "The node sensor attributed a local model runtime to pod notes-llm-5c0e."
+        }
+      ],
+      "artifacts": []
+    }
+  ]
+}

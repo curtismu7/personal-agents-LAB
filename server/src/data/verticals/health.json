@@ -1,0 +1,15 @@
+{
+  "id": "health",
+  "label": "Health",
+  "source": "invented example; no customer data",
+  "cast": {
+    "castBrand": "Contoso Health",
+    "castHost": "contoso",
+    "castApp": "the care-team notes assistant",
+    "castTask": "drafting a shift handover summary",
+    "castOwner": "the clinical informatics security team",
+    "castTeamA": "Ward operations",
+    "castTeamB": "Clinical support",
+    "castTeamC": "Billing"
+  }
+}

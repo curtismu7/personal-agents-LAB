@@ -1,0 +1,216 @@
+{
+  "schema": "diagram-studio/1",
+  "id": "personal-agents",
+  "title": "Personal Agents: discover on the endpoint, audit first, enforce by group",
+  "lede": "A device manager pushes an agent and a one-time link; the agent registers at startup and receives its group's policy, which begins in audit mode. Six sensors report what AI is running, the security team reads what would happen, and one group at a time is opted in to enforcement on the surfaces the deck names. The fleet, the apps and the verdict logic are the lab's own model: UNVERIFIED on our tenant.",
+  "groups": {
+    "mgmt": {
+      "label": "Device management",
+      "color": "blue"
+    },
+    "endpoint": {
+      "label": "On the endpoint",
+      "color": "green"
+    },
+    "platform": {
+      "label": "Policy and findings",
+      "color": "dark"
+    },
+    "people": {
+      "label": "Security team",
+      "color": "grey"
+    },
+    "surface": {
+      "label": "Enforcement surfaces",
+      "color": "amber"
+    }
+  },
+  "nodes": [
+    {
+      "id": "mdm",
+      "group": "mgmt",
+      "label": "Jamf or Intune",
+      "sub": [
+        "Pushes the agent package",
+        "and a one-time onboarding link"
+      ],
+      "x": 0,
+      "y": 60
+    },
+    {
+      "id": "agent",
+      "group": "endpoint",
+      "label": "Endpoint Controller",
+      "sub": [
+        "On a workstation, with the browser plugin",
+        "Registers at startup"
+      ],
+      "x": 380,
+      "y": 60
+    },
+    {
+      "id": "ctrl",
+      "group": "platform",
+      "label": "Policy and findings service",
+      "sub": [
+        "Holds each group's mode and rules",
+        "Starts every group in audit"
+      ],
+      "x": 760,
+      "y": 60
+    },
+    {
+      "id": "team",
+      "group": "people",
+      "label": "Security team",
+      "sub": [
+        "Reads what would happen",
+        "Opts a group in to enforce"
+      ],
+      "x": 1140,
+      "y": 60
+    },
+    {
+      "id": "node",
+      "group": "endpoint",
+      "label": "Node Sensor",
+      "sub": [
+        "One per cluster node",
+        "Attributes a process to its pod"
+      ],
+      "x": 1140,
+      "y": 320
+    },
+    {
+      "id": "sensors",
+      "group": "endpoint",
+      "label": "Six discovery sensors",
+      "sub": [
+        "Network, local runtime, inventory",
+        "MCP servers, browser, Kubernetes",
+        "Plus skills, plugins, instruction files, hooks"
+      ],
+      "x": 380,
+      "y": 320
+    },
+    {
+      "id": "surfaces",
+      "group": "surface",
+      "label": "Enforcement surfaces",
+      "sub": [
+        "Windows: process creation and network",
+        "macOS: network extension",
+        "Browsers, and named Kubernetes namespaces"
+      ],
+      "x": 760,
+      "y": 320
+    }
+  ],
+  "edges": [
+    {
+      "source": "mdm",
+      "target": "agent",
+      "label": "1 one-time link and agent package"
+    },
+    {
+      "source": "agent",
+      "target": "ctrl",
+      "label": "2 registers at startup with the link"
+    },
+    {
+      "source": "ctrl",
+      "target": "agent",
+      "label": "3 policy: mode and actions, audit first"
+    },
+    {
+      "source": "agent",
+      "target": "sensors",
+      "label": "4 sensors look at the endpoint"
+    },
+    {
+      "source": "sensors",
+      "target": "ctrl",
+      "label": "5 findings and flagged artifacts"
+    },
+    {
+      "source": "ctrl",
+      "target": "team",
+      "label": "6 audit view: what would be warned or blocked"
+    },
+    {
+      "source": "team",
+      "target": "ctrl",
+      "label": "7 opts one group in to enforce"
+    },
+    {
+      "source": "ctrl",
+      "target": "surfaces",
+      "label": "8 deny acts on a surface"
+    },
+    {
+      "source": "node",
+      "target": "ctrl",
+      "label": "9 cluster: the node sensor registers and reports"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Zero-touch onboarding",
+      "what": "The device manager pushes the agent and a one-time link to the laptop. Nobody installs anything by hand.",
+      "why": "Jamf or Intune supplies the link and the agent registers at startup (the deck). The link lifetime and the single use are the lab's own model.",
+      "edges": [
+        0,
+        1
+      ]
+    },
+    {
+      "title": "The policy arrives in audit mode",
+      "what": "The service answers with the group's mode and per-app actions. Every group starts in audit: policy is evaluated and recorded, nothing is blocked.",
+      "why": "The deck says enforcement is opt-in and begins in audit mode.",
+      "edges": [
+        2
+      ]
+    },
+    {
+      "title": "Six sensors look",
+      "what": "The sensors report what AI is running: traffic, a local runtime, installed apps, MCP servers, browser use. Artifact scanning adds skills, plugins, instruction files and hooks.",
+      "why": "The lab's findings and artifacts are invented. Discovery keeps running in every mode (lab model).",
+      "edges": [
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Read the audit",
+      "what": "The security team sees, per finding, what policy would do: would warn, would block, or not enforceable with the reason.",
+      "why": "The verdict logic is the lab's own model, UNVERIFIED.",
+      "edges": [
+        5
+      ]
+    },
+    {
+      "title": "Opt one group in",
+      "what": "Enforcement is a deliberate, scoped choice: one group at a time, after an audit run. The other groups stay in audit.",
+      "why": "The opt-in is in the deck; the audit-first gate is the lab's own rule.",
+      "edges": [
+        6
+      ]
+    },
+    {
+      "title": "Deny acts on a surface",
+      "what": "In an enforcing group a deny rule blocks through the surface that can act: Windows process creation or network, the macOS network extension, the browser plugin, a named Kubernetes namespace.",
+      "why": "The surfaces are the deck's. What the lab cannot enforce says so rather than staying silent.",
+      "edges": [
+        7
+      ]
+    },
+    {
+      "title": "The cluster joins the same way",
+      "what": "A node sensor registers and reports the process and its pod. Enforcement terminates a process only in a namespace that is explicitly named.",
+      "why": "The node sensor is the first self-hosted component the deck enrolls.",
+      "edges": [
+        8
+      ]
+    }
+  ]
+}

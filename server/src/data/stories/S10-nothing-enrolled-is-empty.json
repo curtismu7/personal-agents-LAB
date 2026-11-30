@@ -1,0 +1,8 @@
+{
+  "id": "S10",
+  "scenario": "nothing-enrolled-is-empty",
+  "title": "Nothing enrolled: an honest empty answer",
+  "goal": "A new tenant at {{castBrand}} has no endpoint enrolled yet.",
+  "obstacle": "A screen of zeros looks like a clean bill of health.",
+  "control": "The run says no sensor is reporting and lists nothing, and a group with no enrolled endpoint cannot be switched to enforce."
+}

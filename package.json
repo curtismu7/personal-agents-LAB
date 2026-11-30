@@ -1,0 +1,27 @@
+{
+  "name": "personal-agents-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal Agents LAB: how a security team finds the AI tools people run on their own endpoints (six discovery sensors, artifact scanning) and switches policy on safely (audit first, opt-in, scoped enforcement per surface, zero-touch onboarding). An invented fleet; Mock only; every product statement is UNVERIFIED on our tenant and the rest is the lab's own model.",
+  "license": "MIT",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "start": "npm start -w server",
+    "build": "npm run build -w web",
+    "test": "npm test -w server && npm test -w web && node --test scripts/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "reset": "node scripts/reset.mjs",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "content-pack": "node scripts/build-content-pack.mjs && node scripts/validate-content-pack.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "finance",
+  "label": "Finance",
+  "source": "invented example; no customer data",
+  "cast": {
+    "castBrand": "Fabrikam Bank",
+    "castHost": "fabrikam",
+    "castApp": "the advisor briefing assistant",
+    "castTask": "preparing a client briefing",
+    "castOwner": "the endpoint security team",
+    "castTeamA": "Branch operations",
+    "castTeamB": "Advisory",
+    "castTeamC": "Treasury"
+  }
+}

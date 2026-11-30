@@ -1,0 +1,8 @@
+{
+  "id": "S08",
+  "scenario": "off-evaluates-nothing",
+  "title": "Off evaluates no policy",
+  "goal": "{{castTeamA}} asks to be left alone while a system change finishes.",
+  "obstacle": "Pulling the agent is heavy, and deleting the policy loses the work.",
+  "control": "The group is set to off: findings still show, but they read \"Not evaluated\". The other groups keep their audit results."
+}

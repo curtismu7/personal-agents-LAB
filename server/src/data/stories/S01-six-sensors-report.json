@@ -1,0 +1,8 @@
+{
+  "id": "S01",
+  "scenario": "six-sensors-report",
+  "title": "All six sensors report",
+  "goal": "{{castOwner}} at {{castBrand}} wants to know which AI tools people run on their own laptops and in the cluster, before anyone argues about policy.",
+  "obstacle": "No single place shows it: traffic, local runtimes, installed apps, MCP servers, browser use and cluster pods are seen by different tools, if at all.",
+  "control": "Six sensors report to one view. Every finding names the endpoint it came from, so the conversation starts from what is actually there."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "S04",
+  "scenario": "enforce-is-opt-in-after-audit",
+  "title": "Enforcement is opt-in, and only after an audit run",
+  "goal": "{{castOwner}} is ready to enforce for {{castTeamA}}.",
+  "obstacle": "A single click should not be able to start blocking, and not before anyone has read what the audit found.",
+  "control": "The switch is refused until the group opts in, and refused again until a run has evaluated it in audit. After both, the deny rule that said \"would block\" blocks. Asking twice changes nothing."
+}

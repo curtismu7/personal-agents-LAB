@@ -1,0 +1,15 @@
+{
+  "id": "airlines",
+  "label": "Airlines",
+  "source": "invented example; no customer data",
+  "cast": {
+    "castBrand": "AirGuard Airlines",
+    "castHost": "airguard",
+    "castApp": "the crew-briefing assistant",
+    "castTask": "preparing the weekly crew-roster briefing",
+    "castOwner": "the endpoint security team",
+    "castTeamA": "Flight operations",
+    "castTeamB": "Crew services",
+    "castTeamC": "Revenue and finance"
+  }
+}

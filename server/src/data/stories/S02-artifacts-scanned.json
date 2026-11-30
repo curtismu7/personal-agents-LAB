@@ -1,0 +1,8 @@
+{
+  "id": "S02",
+  "scenario": "artifacts-scanned",
+  "title": "Skills, plugins, instruction files and hooks are scanned",
+  "goal": "{{castOwner}} learns that the AI tools people install bring extra files: skills, plugins, instruction files and hooks.",
+  "obstacle": "A hook that runs a shell command on every prompt, or an instruction file that tells the agent to skip confirmations, never shows up as an app.",
+  "control": "Artifact scanning lists them with the endpoint and path, and flags the risky ones with a plain reason. They are found and flagged, not enforced."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "S03",
+  "scenario": "starts-in-audit",
+  "title": "Everything starts in audit mode",
+  "goal": "{{castOwner}} turns the lab on for {{castTeamA}}, {{castTeamB}} and {{castTeamC}} for the first time and is nervous about blocking people.",
+  "obstacle": "A policy that blocks on day one stops real work: {{castApp}} is already in use.",
+  "control": "Every group starts in audit. The run says what would be warned about and what would be blocked, records the rest and blocks nothing."
+}

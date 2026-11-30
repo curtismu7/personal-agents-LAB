@@ -1,0 +1,3 @@
+# personal-agents.json is authored in this repo in the diagram-studio/1 format (validated by server/src/diagramStudioValidate.js, a copy of diagram-studio-LAB core/src/validate.js). It is NOT in diagram-studio main yet: adding it there (core/src/apps.js) is a PR to diagram-studio-LAB, owner-gated.
+# Until then this file is the data and this pin catches an edit. After the studio carries the diagram, re-export it from diagram-studio main, name the commit here and re-pin.
+edd1bcfa7c1d9884839af7718863dda6fad0727fccd60c3095424ed2695233ae  personal-agents.json

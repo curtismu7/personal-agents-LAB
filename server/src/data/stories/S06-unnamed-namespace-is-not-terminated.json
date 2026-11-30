@@ -1,0 +1,8 @@
+{
+  "id": "S06",
+  "scenario": "unnamed-namespace-is-not-terminated",
+  "title": "The cluster enforces only in namespaces that are named",
+  "goal": "{{castOwner}} finds a training job in two cluster namespaces at {{castBrand}}.",
+  "obstacle": "Terminating a process in a production namespace by accident is the worst outcome.",
+  "control": "A cluster group cannot enforce until a namespace is named. The job in the named namespace is terminated; the same job in the unnamed one is only reported."
+}

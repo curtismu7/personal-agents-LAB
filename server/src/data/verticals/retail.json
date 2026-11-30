@@ -1,0 +1,15 @@
+{
+  "id": "retail",
+  "label": "Retail",
+  "source": "invented example; no customer data",
+  "cast": {
+    "castBrand": "Northwind Retail",
+    "castHost": "northwind",
+    "castApp": "the order-support assistant",
+    "castTask": "summarising the open order cases",
+    "castOwner": "the store systems security team",
+    "castTeamA": "Store operations",
+    "castTeamB": "Customer support",
+    "castTeamC": "Merchandising"
+  }
+}

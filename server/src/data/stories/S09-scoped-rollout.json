@@ -1,0 +1,8 @@
+{
+  "id": "S09",
+  "scenario": "scoped-rollout",
+  "title": "A scoped rollout: one group enforces, the others stay in audit",
+  "goal": "{{castOwner}} wants to start enforcing with {{castTeamB}} first.",
+  "obstacle": "A tenant-wide switch puts every team in the same risk at once.",
+  "control": "Only the group that opted in switches. Its deny rule blocks; the same rule in the other groups still only says \"would block\"."
+}

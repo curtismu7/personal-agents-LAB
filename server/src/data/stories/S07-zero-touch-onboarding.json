@@ -1,0 +1,8 @@
+{
+  "id": "S07",
+  "scenario": "zero-touch-onboarding",
+  "title": "Zero-touch onboarding with a one-time link",
+  "goal": "{{castOwner}} has hundreds of laptops and no time to visit them.",
+  "obstacle": "A manual install on every device does not scale, and a link that works twice or forever is a risk.",
+  "control": "The device manager supplies a one-time link and the agent registers at startup, in audit mode. A used or expired link is refused, and a device with no zero-touch path is not pushed to."
+}

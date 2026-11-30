@@ -1,0 +1,7 @@
+{
+  "_readme": "Copy to customer.config.json (git-ignored) to brand the lab. Branding and vocabulary only: name, tagline, vertical (airlines, retail, health or finance; airlines is the default) and the cast words the stories and the talk track use. Everything is plain text; anything else is ignored with a warning. Never put a real customer's name in a file that is committed.",
+  "name": "Personal Agents LAB",
+  "tagline": "Find the AI tools on your endpoints, then switch policy on safely.",
+  "vertical": "airlines",
+  "cast": { "brand": "AirGuard Airlines", "host": "airguard", "app": "the crew-briefing assistant", "task": "preparing the weekly crew-roster briefing", "owner": "the endpoint security team", "teamA": "Flight operations", "teamB": "Crew services", "teamC": "Revenue and finance" }
+}
