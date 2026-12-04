@@ -244,6 +244,14 @@ a.button { display: inline-block; text-decoration: none; padding: 6px 12px; bord
 .shell-bar .top-menu__row { gap: 4px; }
 @container shell (max-width: 599px) { .shell-bar .seg button { padding-inline: 4px; font-size: 0.8125rem; } .shell-bar .top-menu__row { gap: 2px; } }
 @container shell (max-width: 599px) { .shell-bar .shell-brand__name { white-space: normal; line-height: 1.1; } }
+/* Header fit (600px up): the title gives way with an ellipsis (full name in its title attribute) instead of running under the
+   Mode control, and the squeeze buttons (Present, Talk track, Shelf, Reset) go icon-only below 1700px, the shared sheet's
+   600-1199px pattern carried up to the width this lab's tool row needs, so the row fits at 1280 without overflowing. */
+@container shell (min-width: 600px) { .shell-bar .shell-brand__text, .shell-bar .shell-brand__name { overflow: hidden; text-overflow: ellipsis; } }
+@container shell (min-width: 600px) and (max-width: 1699px) {
+  .shell-bar .tbtn--squeeze .tbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .shell-bar .tbtn--squeeze { padding-inline: 9px; }
+}
 
 /* Phone width: a wide table becomes one card per row, each cell labelled, so no column is off screen and no word breaks mid-letter. */
 @media (max-width: 600px) {

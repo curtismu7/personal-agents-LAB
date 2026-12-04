@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { fireEvent } from "@testing-library/react";
 import { nav, screen, useLabHarness, userEvent, waitFor, within } from "./util.jsx";
@@ -85,5 +87,15 @@ describe("shell", () => {
     await h.mount();
     expect(screen.getAllByTestId("story-toggle-demo")[0]).toHaveAttribute("aria-pressed", "true");
     expect(h.lab.calls.some((c) => c.path === "/api/story")).toBe(false);
+  });
+
+  it("the header title truncates with an ellipsis instead of running under the Mode control, and keeps its full name in a tooltip", async () => {
+    await h.mount();
+    const title = document.querySelector(".shell-brand__name");
+    expect(title).toHaveAttribute("title", title.textContent);
+    // jsdom has no layout: assert the rules that make the title give way (the measured widths are in the PR).
+    const css = fs.readFileSync(path.join(process.cwd(), "src/app.css"), "utf8").replace(/\s+/g, " "); // vitest runs from web/
+    expect(css).toContain("@container shell (min-width: 600px) { .shell-bar .shell-brand__text, .shell-bar .shell-brand__name { overflow: hidden; text-overflow: ellipsis; } }");
+    expect(css).toMatch(/@container shell \(min-width: 600px\) and \(max-width: 1699px\) \{ \.shell-bar \.tbtn--squeeze \.tbtn__label \{ position: absolute;[^}]*clip: rect\(0 0 0 0\)/);
   });
 });

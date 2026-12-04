@@ -132,7 +132,7 @@ export default function App() {
         <span className="shell-brand">
           <span className="brand-mark" aria-hidden="true">◆</span>
           <span className="shell-brand__text">
-            <h1 className="shell-brand__name">{visible(story?.name || "Personal Agents LAB")}</h1>
+            <h1 className="shell-brand__name" title={visible(story?.name || "Personal Agents LAB")}>{visible(story?.name || "Personal Agents LAB")}</h1>
           </span>
         </span>
         <TopMenu
