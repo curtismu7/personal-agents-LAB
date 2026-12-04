@@ -256,10 +256,9 @@ a.button { display: inline-block; text-decoration: none; padding: 6px 12px; bord
   .shell-bar .top-menu__row > :is([data-testid="talk-track-toggle"], [data-testid="shelf-link"], [data-testid="help-link"], [data-testid="version"], [data-testid="reset"]) { display: none; }
   .shell-bar .top-menu__row > .tbtn.shell__menu { display: inline-flex; order: 1; }
   .shell-bar .sheet > .labnav { display: none; }
-  .top-menu .sheet { left: auto; width: min(22rem, calc(100% - 32px)); border: 1px solid var(--border); border-radius: var(--r-md); }
+  /* right: the shared sheet is positioned against the bar, not the TopMenu; 20px is the bar's padding, so the panel ends under the Menu button. */
+  .top-menu .sheet { left: auto; right: 20px; width: min(22rem, calc(100% - 32px)); border: 1px solid var(--border); border-radius: var(--r-md); }
 }
-/* The sheet's Shelf and Help are links, which miss the button padding and radius the other sheet tools get. */
-.shell-bar .sheet a.tbtn { padding-inline: 0.7em; border-radius: 8px; font-size: 0.8125rem; line-height: 1.5; }
 
 /* Phone width: a wide table becomes one card per row, each cell labelled, so no column is off screen and no word breaks mid-letter. */
 @media (max-width: 600px) {

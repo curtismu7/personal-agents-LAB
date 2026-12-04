@@ -59,6 +59,19 @@
   filter: brightness(1.08);
 }
 
+/* The phone menu sheet lists Shelf and Help as links (a.tbtn). They are not buttons, so the rules above missed them and they
+   sat flush, square and full-size beside the sheet's buttons; give them the same box. Only in the sheet: in the bar row the
+   shared .shell-bar .tbtn rules style links and buttons alike. */
+.top-menu .sheet a.tbtn {
+  box-sizing: border-box;
+  padding: 0 0.7rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 /* Lab-provided ShelfLink (children) keeps the fixed Ping-red chrome. */
 .top-menu a.shelf-link,
 .shell-bar a.shelf-link {
@@ -120,11 +133,11 @@
   justify-content: flex-end;
 }
 
-/* The View popover hangs under its button: anchor to the top-menu's relative wrapper. */
-.top-menu { position: relative; }
+/* The View popover hangs at the right end of the bar. Like the sheet it is positioned against the bar (the app's shell-bar has
+   position: relative), so .top-menu must stay unpositioned: anchored to it, the phone sheet opened off-screen. */
 .top-menu .pop {
   top: calc(100% + 6px);
-  right: 0;
+  right: 16px;
 }
 
 /* The phone menu sheet drops below the bar: full width of the bar's container. */

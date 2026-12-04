@@ -109,6 +109,8 @@ describe("shell", () => {
     for (const id of ["presenter", "view-menu", "mode-seg", "vertical-select"]) expect(hidden).not.toContain(id);
     expect(block).toContain(".shell-bar .top-menu__row > .tbtn.shell__menu { display: inline-flex; order: 1; }");
     expect(block).toContain(".shell-bar .sheet > .labnav { display: none; }");
+    // The shared sheet is positioned against the bar (not the TopMenu), so the panel keeps the bar's 20px inset itself.
+    expect(block).toContain(".top-menu .sheet { left: auto; right: 20px;");
     // The sheet lists the moved tools, and they work from there.
     await userEvent.click(screen.getByTestId("menu-button"));
     const sheet = screen.getByTestId("menu-sheet");
