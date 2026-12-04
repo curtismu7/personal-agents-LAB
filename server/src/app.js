@@ -18,6 +18,7 @@ import { ACTIONS, APPS, ARTIFACT_TYPES, CHANNELS, MODES, OUTCOMES, SENSORS, SURF
 import { createHealth } from './health.js';
 import { MAX_RUNS, STREAMS, buildRunRecord, decisionLine, eventsFor, spanMs, traceFor } from './runObs.js';
 import { RunObsError } from './runObservability.js';
+import { mountShelfRoute } from './shelfLink.js';
 import { jsonWritesOnly, makeHostCheck, sameOriginWrites } from './safety.js';
 import { SCENARIOS, describeScenarios, findScenario, runScenario } from './scenarios.js';
 import { createRunLog } from './state.js';
@@ -78,6 +79,10 @@ export function createApp({
   };
 
   app.use('/api/health', health.router);
+  // GET /api/shelf: the Demo Shelf URL for the header's Shelf link (shared/shelf-link-server; SHELF_URL, null when unset).
+  const shelf = express.Router();
+  mountShelfRoute(shelf, { env });
+  app.use('/api', shelf);
 
   // Every run leaves the same things behind: one stdout line per decision, the last-run record for the panel and a trace. An empty run (nothing
   // enrolled) leaves nothing: there was no decision to log.
