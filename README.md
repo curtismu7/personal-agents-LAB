@@ -14,6 +14,9 @@
 ## Mock and Real
 Mock only. The header toggle shows Real with a lock and "owner only". `GET /api/info` reports `source: mock`, `realAvailable: false` with the plain reason; `POST /api/mode {"source":"real"}` answers 409. **Real needs the owner's Endpoint Controller**, which this lab does not have, so it stays simulated.
 
+## Genuine macOS install package (separate from the Mock lab)
+`install-package/` builds a genuine versioned macOS enrollment package: a thin LaunchDaemon/shell entrypoint, bounded Node HTTPS client, durable attempt receipt and loopback fake-server tests. It does not modify or enable the existing Mock UI/scenarios. For build, MDM mapping, configured-endpoint-only networking and recovery limits see **[docs/real-install-package.md](docs/real-install-package.md)**. No daemon has been installed or loaded. Real Jamf/Intune delivery, managed-device execution and Endpoint Controller compatibility remain UNVERIFIED until owner-run.
+
 ## Run
 ```sh
 npm ci

@@ -9,3 +9,5 @@ secrets/*
 .data/
 customer.config.json
 .env.bak.*
+install-package/build/*
+!install-package/build/.gitignore
