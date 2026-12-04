@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'pal-package-'));
 test.after(() => fs.rmSync(output, { recursive: true, force: true }));
 const build = spawnSync('sh', [path.join(ROOT, 'build-package.sh'), '--output', path.join(output, 'package'), '--version', '0.1.1'], { encoding: 'utf8', timeout: 20000 });
-test('builds a real versioned payload and pkg without running installer/launchctl', () => {
+test('builds a real versioned payload and pkg without running installer/launchctl', { skip: process.platform !== 'darwin' && 'pkgbuild and xar are macOS tools; the payload build itself is covered on every platform by the --payload-only test below' }, () => {
   assert.equal(build.status, 0, build.stderr);
   assert.match(build.stdout, /payload=/);
   assert.match(build.stdout, /personal-agents-enrollment-0\.1\.1\.pkg/);
@@ -79,6 +79,12 @@ test('build refuses a symlinked output instead of writing elsewhere; payload-onl
   assert.equal(symlink.status, 1);
   assert.match(symlink.stderr, /output_already_exists/);
   assert.deepEqual(fs.readdirSync(outside), []);
-  const payload = spawnSync('sh', [path.join(ROOT, 'build-package.sh'), '--output', path.join(output, 'portable'), '--payload-only'], { encoding: 'utf8' });
+  const portable = path.join(output, 'portable');
+  const payload = spawnSync('sh', [path.join(ROOT, 'build-package.sh'), '--output', portable, '--payload-only'], { encoding: 'utf8' });
   assert.equal(payload.status, 0, payload.stderr);
+  assert.match(payload.stdout, /payload=/);
+  for (const file of ['payload/usr/local/libexec/personal-agents-enroll.sh', 'payload/usr/local/libexec/personal-agents-enroll.mjs', 'payload/Library/LaunchDaemons/com.pingidentity.personal-agents-enroll.plist', 'VERSION']) {
+    assert.ok(fs.statSync(path.join(portable, file)).isFile(), file);
+  }
+  assert.equal(fs.readFileSync(path.join(portable, 'payload/usr/local/libexec/personal-agents-enroll.mjs'), 'utf8').includes('enroll'), true, 'the enroll payload is the real script');
 });
