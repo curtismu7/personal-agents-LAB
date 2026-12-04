@@ -244,14 +244,22 @@ a.button { display: inline-block; text-decoration: none; padding: 6px 12px; bord
 .shell-bar .top-menu__row { gap: 4px; }
 @container shell (max-width: 599px) { .shell-bar .seg button { padding-inline: 4px; font-size: 0.8125rem; } .shell-bar .top-menu__row { gap: 2px; } }
 @container shell (max-width: 599px) { .shell-bar .shell-brand__name { white-space: normal; line-height: 1.1; } }
-/* Header fit (600px up): the title gives way with an ellipsis (full name in its title attribute) instead of running under the
-   Mode control, and the squeeze buttons (Present, Talk track, Shelf, Reset) go icon-only below 1700px, the shared sheet's
-   600-1199px pattern carried up to the width this lab's tool row needs, so the row fits at 1280 without overflowing. */
+/* Header fit (600px up): the title stays readable. From 600 to 1699px the lower-value tools (Talk track, Shelf, Help,
+   version, Reset) leave the row for the shared TopMenu's Menu sheet, which already lists them, and the Menu button shows
+   at the end of the row; the sheet then opens as a right-hand panel without repeating the nav that is still in the row.
+   Present stays in the row, icon-only below 1700px (shortcut P). As a fallback the title still ends in an ellipsis and
+   carries its full name in a title attribute. */
 @container shell (min-width: 600px) { .shell-bar .shell-brand__text, .shell-bar .shell-brand__name { overflow: hidden; text-overflow: ellipsis; } }
 @container shell (min-width: 600px) and (max-width: 1699px) {
   .shell-bar .tbtn--squeeze .tbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .shell-bar .tbtn--squeeze { padding-inline: 9px; }
+  .shell-bar .top-menu__row > :is([data-testid="talk-track-toggle"], [data-testid="shelf-link"], [data-testid="help-link"], [data-testid="version"], [data-testid="reset"]) { display: none; }
+  .shell-bar .top-menu__row > .tbtn.shell__menu { display: inline-flex; order: 1; }
+  .shell-bar .sheet > .labnav { display: none; }
+  .top-menu .sheet { left: auto; width: min(22rem, calc(100% - 32px)); border: 1px solid var(--border); border-radius: var(--r-md); }
 }
+/* The sheet's Shelf and Help are links, which miss the button padding and radius the other sheet tools get. */
+.shell-bar .sheet a.tbtn { padding-inline: 0.7em; border-radius: 8px; font-size: 0.8125rem; line-height: 1.5; }
 
 /* Phone width: a wide table becomes one card per row, each cell labelled, so no column is off screen and no word breaks mid-letter. */
 @media (max-width: 600px) {

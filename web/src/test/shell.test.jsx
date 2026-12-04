@@ -98,4 +98,25 @@ describe("shell", () => {
     expect(css).toContain("@container shell (min-width: 600px) { .shell-bar .shell-brand__text, .shell-bar .shell-brand__name { overflow: hidden; text-overflow: ellipsis; } }");
     expect(css).toMatch(/@container shell \(min-width: 600px\) and \(max-width: 1699px\) \{ \.shell-bar \.tbtn--squeeze \.tbtn__label \{ position: absolute;[^}]*clip: rect\(0 0 0 0\)/);
   });
+
+  it("from 600 to 1699px the lower-value tools leave the row for the Menu sheet, which still runs them", async () => {
+    await h.mount();
+    const css = fs.readFileSync(path.join(process.cwd(), "src/app.css"), "utf8").replace(/\s+/g, " ");
+    const block = css.match(/@container shell \(min-width: 600px\) and \(max-width: 1699px\) \{(.*?\}) \}/)?.[1] || "";
+    // jsdom has no container queries: assert the rules (the measured widths at 1280-1920 are in the PR).
+    const hidden = block.match(/\.top-menu__row > :is\(([^)]*)\) \{ display: none; \}/)?.[1] || "";
+    for (const id of ["talk-track-toggle", "shelf-link", "help-link", "version", "reset"]) expect(hidden).toContain(`[data-testid="${id}"]`);
+    for (const id of ["presenter", "view-menu", "mode-seg", "vertical-select"]) expect(hidden).not.toContain(id);
+    expect(block).toContain(".shell-bar .top-menu__row > .tbtn.shell__menu { display: inline-flex; order: 1; }");
+    expect(block).toContain(".shell-bar .sheet > .labnav { display: none; }");
+    // The sheet lists the moved tools, and they work from there.
+    await userEvent.click(screen.getByTestId("menu-button"));
+    const sheet = screen.getByTestId("menu-sheet");
+    const tools = [...sheet.querySelectorAll(".sheet__tools > *")].map((b) => b.textContent);
+    for (const name of ["Present", "Talk track", "Help", "Reset"]) expect(tools).toContain(name);
+    expect(screen.getByTestId("talk-track-toggle")).toHaveAttribute("aria-pressed", "false");
+    await userEvent.click(within(sheet).getByRole("button", { name: "Talk track" }));
+    expect(screen.getByTestId("talk-track-toggle")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByTestId("menu-sheet")).not.toBeInTheDocument();
+  });
 });
