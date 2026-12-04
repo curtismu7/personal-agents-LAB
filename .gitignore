@@ -10,4 +10,5 @@ secrets/*
 customer.config.json
 .env.bak.*
 install-package/build/*
+install-package/build-out/*
 !install-package/build/.gitignore
