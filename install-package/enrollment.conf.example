@@ -1,0 +1,3 @@
+# Per-device MDM data. Do not add shell syntax: the launcher parses, never sources, this file.
+onboarding_url=
+device_id=

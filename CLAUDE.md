@@ -9,7 +9,7 @@ Demo-tier standalone lab (WP2 of the deck gap-closure job): Personal Agent disco
 - Story mode: `story/captions.md` is the one wording file (opening slide carries a `## Header`, rule 29), `web/src/storyScript.js` the script, `storyWiring.js` the host. The page announces ONE run per viewer action (`pal:run-start` / `pal:run-end`): the push to every device, Run discovery, switching a group to Enforce. Setup writes inside an action are not runs.
 - The diagram `server/diagrams/personal-agents.json` is diagram-studio/1 data authored here and pinned; it is NOT in diagram-studio main yet (upstream PR owner-gated).
 - Docker: `docker-compose.yml` publishes `127.0.0.1:7850` only, non-root, read-only, `restart: unless-stopped`; pinned by `scripts/compose.test.mjs`.
-- Real mode: there is no Endpoint Controller here; Real answers 409 and the modal says it needs the owner's. Never fake it.
+- Real mode: there is no Endpoint Controller here; Real answers 409 and the modal says it needs the owner's. Never fake it. The standalone genuine macOS package under `install-package/` is separate: build/install instructions and its important interrupted-one-time-link limitation are in `docs/real-install-package.md`; narrow test is `npm run test:install-package`, loopback fake only. Do not install/load it or call a service as an agent.
 - No AI attribution in commits or files. GitHub account `curtismu7`. No push, no repo creation, no shelf/proxy/pin/release without the owner's go.
 
 ## Never-repeat lessons
