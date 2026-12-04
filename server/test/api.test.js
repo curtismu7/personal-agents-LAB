@@ -5,6 +5,17 @@ import { SCENARIOS } from '../src/scenarios.js';
 
 const enrollAll = async (lab, h) => { for (const c of ['jamf', 'intune', 'daemonset']) await lab.send('POST', '/api/enroll/channel', { channel: c }, h); };
 
+test('GET /api/shelf answers the Demo Shelf URL from SHELF_URL (trailing slash trimmed), and null when unset', async () => {
+  const lab = await startLab({ env: { SHELF_URL: 'https://shelf.example:8443/demo-shelf/' } });
+  try {
+    const r = await lab.get('/api/shelf');
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.json, { shelfUrl: 'https://shelf.example:8443/demo-shelf' });
+  } finally { await lab.close(); }
+  const none = await startLab({ env: {} });
+  try { assert.deepEqual((await none.get('/api/shelf')).json, { shelfUrl: null }); } finally { await none.close(); }
+});
+
 test('GET /api/info: Mock only, Real not available with the owner\'s Endpoint Controller reason, the catalog, the sourced and unverified lists', async () => {
   const lab = await startLab();
   try {

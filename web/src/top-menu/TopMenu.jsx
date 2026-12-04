@@ -39,6 +39,11 @@ import ReleaseNotes from "./ReleaseNotes.jsx";
  *   present          { active, onToggle, label='Present (P)' } — omit when the lab has no presenter mode
  *   talkTrack       { active, onToggle } — omit when the lab has no presenter script
  *   shelfUrl        optional; when given renders the Shelf link, otherwise pass your own <ShelfLink/> via children
+ *   shelf           optional; true or { headers?, credentials? }: when shelfUrl is not given, TopMenu asks the lab's
+ *                    GET /api/shelf (shared/shelf-link-server) once and renders the Shelf link when it returns
+ *                    { shelfUrl }; no answer, no link. headers is an object or a function returning one (a lab that
+ *                    sends X-Workspace-Id or traceparent on every request passes it here); credentials defaults to "omit".
+ *                    Use it instead of a <ShelfLink/> child, never with one
  *   help            { href?, onClick?, label?, title? } — the lab's documentation; omit when there are no docs.
  *                    With href: a link that opens in a new tab. Without href: a button that calls onClick
  *                    (default: go to #readme). label defaults to "Help", title to "Open this lab's documentation"
@@ -73,6 +78,9 @@ const ICONS = {
   view: <><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" /></>,
   out: <><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  talk: <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-7l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />,
+  reset: <><path d="M5 12a7 7 0 1 0 2.1-5" /><path d="M4.5 4.5V8H8" /></>,
+  download: <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14" />,
   lock: <><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /><path d="M12 14.5v2" /></>,
 };
 
@@ -84,6 +92,7 @@ export default function TopMenu({
   present,
   talkTrack,
   shelfUrl,
+  shelf,
   help,
   version,
   onVersion,
@@ -104,6 +113,23 @@ export default function TopMenu({
   const viewPop = useRef(null);
   const viewBtn = useRef(null);
   const onVersionClick = onVersion || (() => setNotesOpen(true));
+
+  // Shelf link (owner, 2026-12-03): a lab that passes shelf (and no shelfUrl) gets the link from its own
+  // GET /api/shelf, asked once with the lab's request headers; no answer means no link, never a broken one.
+  const [fetchedShelf, setFetchedShelf] = useState(null);
+  const askShelf = Boolean(shelf) && !shelfUrl;
+  useEffect(() => {
+    if (!askShelf || typeof fetch !== "function") return undefined;
+    let alive = true;
+    const opts = typeof shelf === "object" ? shelf : {};
+    const extra = typeof opts.headers === "function" ? opts.headers() : opts.headers;
+    fetch("/api/shelf", { credentials: opts.credentials || "omit", headers: { Accept: "application/json", ...(extra || {}) } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && typeof d?.shelfUrl === "string" && d.shelfUrl) setFetchedShelf(d.shelfUrl); })
+      .catch(() => { /* no shelf, no link */ });
+    return () => { alive = false; };
+  }, [askShelf]);
+  const shelfHref = shelfUrl || (askShelf ? fetchedShelf : null);
 
   // The View popover closes on any click or key outside it; focus returns to its button.
   useEffect(() => {
@@ -155,8 +181,8 @@ export default function TopMenu({
         <Icon d={ICONS.help} />
       </button>
     ));
-  const shelfNode = shelfUrl && (
-    <a className="tbtn tbtn--squeeze hide-sm" href={shelfUrl} target="_blank" rel="noreferrer" title="Open the demo shelf (launcher)" data-testid="shelf-link">
+  const shelfNode = shelfHref && (
+    <a className="tbtn tbtn--squeeze hide-sm" href={shelfHref} target="_blank" rel="noreferrer" title="Open the demo shelf (launcher)" data-testid="shelf-link">
       <Icon d={ICONS.out} /><span className="tbtn__label">Shelf</span>
     </a>
   );
@@ -167,11 +193,11 @@ export default function TopMenu({
   );
   const talkNode = talkTrack && (
     <button type="button" className="tbtn tbtn--squeeze hide-sm" aria-pressed={talkTrack.active} data-testid="talk-track-toggle" title="Show the presenter script alongside the page" onClick={talkTrack.onToggle}>
-      <span className="tbtn__label">Talk track</span>
+      <Icon d={ICONS.talk} /><span className="tbtn__label">Talk track</span>
     </button>
   );
   const resetNode = onReset && (
-    <button type="button" className="tbtn tbtn--squeeze hide-sm" data-testid="reset" onClick={onReset} title="Reset"><span className="tbtn__label">Reset</span></button>
+    <button type="button" className="tbtn tbtn--squeeze hide-sm" data-testid="reset" onClick={onReset} title="Reset"><Icon d={ICONS.reset} /><span className="tbtn__label">Reset</span></button>
   );
   const postmanNode = postman?.repo && postman?.slug && (
     <button
@@ -197,11 +223,11 @@ export default function TopMenu({
         }
       }}
     >
-      <span className="tbtn__label">Postman</span>
+      <Icon d={ICONS.download} /><span className="tbtn__label">Postman</span>
     </button>
   );
   const versionNode = version && (
-    <button type="button" className="tbtn tbtn--squeeze hide-sm" data-testid="version" title="About this lab" onClick={onVersionClick}><span className="tbtn__label">{version}</span></button>
+    <button type="button" className="tbtn hide-sm" data-testid="version" title="About this lab" onClick={onVersionClick}>{version}</button>
   );
   const verticalNode = vertical && vertical.options?.length > 0 && (
     <label className="top-menu__ctl hide-sm">
@@ -292,7 +318,7 @@ export default function TopMenu({
           <div className="sheet__tools">
             {present && <button type="button" className="tbtn" aria-pressed={present.active} onClick={() => { setSheetOpen(false); present.onToggle(); }}>Present</button>}
             {talkTrack && <button type="button" className="tbtn" aria-pressed={talkTrack.active} onClick={() => { setSheetOpen(false); talkTrack.onToggle(); }}>Talk track</button>}
-            {shelfUrl && <a className="tbtn" href={shelfUrl} target="_blank" rel="noreferrer">Shelf</a>}
+            {shelfHref && <a className="tbtn" href={shelfHref} target="_blank" rel="noreferrer">Shelf</a>}
             {help && (help.href
               ? <a className="tbtn" href={help.href} target="_blank" rel="noreferrer" onClick={help.onClick}>{help.label || "Help"}</a>
               : <button type="button" className="tbtn" onClick={() => { setSheetOpen(false); (help.onClick || (() => { window.location.hash = "#readme"; }))(); }}>{help.label || "Help"}</button>)}
