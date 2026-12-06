@@ -3,5 +3,5 @@
   "name": "Personal Agents LAB",
   "tagline": "Find the AI tools on your endpoints, then switch policy on safely.",
   "vertical": "airlines",
-  "cast": { "brand": "AirGuard Airlines", "host": "airguard", "app": "the crew-briefing assistant", "task": "preparing the weekly crew-roster briefing", "owner": "the endpoint security team", "teamA": "Flight operations", "teamB": "Crew services", "teamC": "Revenue and finance" }
+  "cast": { "brand": "PingAir Airlines", "host": "pingair", "app": "the crew-briefing assistant", "task": "preparing the weekly crew-roster briefing", "owner": "the endpoint security team", "teamA": "Flight operations", "teamB": "Crew services", "teamC": "Revenue and finance" }
 }

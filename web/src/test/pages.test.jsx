@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { nav, screen, text, useLabHarness, waitFor, within } from "./util.jsx";
+import { AIRLINE } from "../../../server/src/brand/airlineBrand.js";
+import { validateConfig } from "../../../server/src/customer.js";
 
 const h = useLabHarness();
 
 describe("Enroll", () => {
+  it("the fresh default page uses the shared airline brand", async () => {
+    await h.mount();
+    expect(text("head-intro")).toContain(`An invented fleet at ${AIRLINE.name}.`);
+  });
+
   it("the empty state, then push-to-all enrolls through Jamf, Intune and the daemon set, and the Linux laptop is left for a manual link", async () => {
     const user = await h.mount();
     expect(screen.getByTestId("empty-fleet")).toHaveTextContent(/No endpoint is enrolled yet/);
@@ -158,7 +165,12 @@ describe("Scenarios, Stories, Diagram, Limits", () => {
     expect((await screen.findByTestId("story-grid")).children.length).toBe(10);
     expect(screen.getByTestId("story-show-S05")).toHaveAttribute("href", "#scenarios/blocks-on-each-surface");
     expect(text("story-say-S05")).toMatch(/Not enforceable/);
-    expect(text("stories-for")).toMatch(/AirGuard Airlines/);
+    expect(text("stories-for")).toContain(AIRLINE.name);
+  });
+
+  it("a customer's explicit airline brand wins on the default page", async () => {
+    await h.mount({ customer: validateConfig({ cast: { brand: "Acme Air" } }) });
+    expect(await screen.findByTestId("head-intro")).toHaveTextContent("An invented fleet at Acme Air.");
   });
 
   it("the diagram is loaded by name, with Simulate, Reset and speed", async () => {
